@@ -1,0 +1,111 @@
+name: visual
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    # Nightly full-matrix run so we catch drift that does not show up in PR-sized changes.
+    - cron: '17 5 * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: visual-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  visual:
+    name: visual (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    # Pixel snapshots are platform-specific. Running inside the pinned Playwright
+    # image guarantees the same rendering environment the baselines were captured
+    # in, so comparisons are deterministic across local and CI. The browsers ship
+    # with the image, so no separate install step is needed.
+    container: mcr.microsoft.com/playwright:v1.49.1-jammy
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        # Real desktop engines. Responsive coverage for tablet/mobile viewports
+        # is provided by responsive.visual.spec running under these projects, so
+        # the flakier emulated-device profiles are kept out of the gating matrix.
+        project: [desktop-chromium, desktop-firefox, desktop-webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install deps
+        run: npm ci
+
+      - name: Run visual tests
+        run: npx playwright test --grep @visual --project=${{ matrix.project }}
+
+      - name: Upload diff artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff-${{ matrix.project }}
+          path: |
+            test-results/
+            reports/visual-diff/
+            reports/html/
+            reports/summary.md
+          retention-days: 14
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-html-${{ matrix.project }}
+          path: reports/html
+          retention-days: 7
+
+  comment:
+    name: Comment on PR
+    needs: visual
+    if: github.event_name == 'pull_request' && always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: visual-diff-*
+          merge-multiple: true
+          path: artifacts
+
+      - name: Build comment body
+        id: body
+        run: |
+          if [ -f artifacts/summary.md ]; then
+            {
+              echo 'body<<EOF'
+              echo '## Visual regression'
+              echo ''
+              cat artifacts/summary.md
+              echo ''
+              echo "Artifacts: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              echo 'EOF'
+            } >> "$GITHUB_OUTPUT"
+          else
+            {
+              echo 'body<<EOF'
+              echo '## Visual regression'
+              echo ''
+              echo 'No visual diffs detected.'
+              echo 'EOF'
+            } >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: marocchino/sticky-pull-request-comment@v2
+        with:
+          header: visual-regression
+          message: ${{ steps.body.outputs.body }}

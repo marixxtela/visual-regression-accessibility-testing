@@ -1,0 +1,52 @@
+{
+  "name": "visual-regression-accessibility",
+  "version": "1.0.0",
+  "description": "Cross-browser visual regression, WCAG 2.2 conformance and Lighthouse budgets in one Playwright pipeline.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "demo:serve": "node demo-site/server.js",
+    "demo:serve:bg": "node demo-site/server.js &",
+    "test": "playwright test",
+    "test:visual": "playwright test --grep @visual",
+    "test:visual:update": "playwright test --grep @visual --update-snapshots",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:perf": "playwright test --grep @perf",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:unit": "node --import tsx --test 'tests/unit/**/*.test.ts'",
+    "lhci": "lhci autorun",
+    "lhci:collect": "lhci collect",
+    "lhci:assert": "lhci assert",
+    "report": "playwright show-report reports/html",
+    "baseline:review": "tsx scripts/baseline-review.ts",
+    "baseline:purge": "tsx scripts/baseline-purge.ts",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf reports test-results playwright-report .lighthouseci"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@lhci/cli": "0.14.0",
+    "@playwright/test": "1.49.1",
+    "@types/node": "20.17.10",
+    "@types/pixelmatch": "5.2.6",
+    "@types/pngjs": "6.0.5",
+    "@typescript-eslint/eslint-plugin": "8.18.2",
+    "@typescript-eslint/parser": "8.18.2",
+    "axe-core": "4.10.2",
+    "eslint": "9.17.0",
+    "html-validate": "9.4.1",
+    "pa11y": "8.0.0",
+    "pixelmatch": "6.0.0",
+    "playwright": "1.49.1",
+    "pngjs": "7.0.0",
+    "prettier": "3.4.2",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}

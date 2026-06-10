@@ -1,0 +1,36 @@
+node_modules/
+.npm/
+.pnpm-store/
+
+# Playwright + reports
+test-results/
+playwright-report/
+reports/html/
+reports/playwright-output/
+reports/visual-diff/*
+!reports/visual-diff/.gitkeep
+reports/a11y/*.json
+reports/lighthouse/*
+!reports/lighthouse/.gitkeep
+reports/results.json
+reports/junit.xml
+reports/summary.json
+.lighthouseci/
+
+# Editors
+.idea/
+*.swp
+.DS_Store
+
+# Local env
+.env
+.env.local
+.env.*.local
+
+# Build output that should never appear here
+dist/
+build/
+*.tsbuildinfo
+
+reports/summary.md
+core

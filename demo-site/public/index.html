@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aperture Telemetry</title>
+    <meta
+      name="description"
+      content="Aperture ships drop-in telemetry for native and web apps. Quantiles, traces and crash reports without an SRE team."
+    />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="site">
+      <div class="container row">
+        <a href="/" class="brand" aria-label="Aperture home">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Aperture</span>
+        </a>
+        <nav class="primary" aria-label="Primary">
+          <ul>
+            <li><a href="/" aria-current="page">Overview</a></li>
+            <li><a href="/products">Products</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/checkout">Pricing</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <section class="hero" aria-labelledby="hero-heading">
+          <div>
+            <h1 id="hero-heading">Telemetry that does not page you at 3am.</h1>
+            <p class="lead">
+              Aperture ingests structured events, traces and crash reports from native and web apps.
+              Quantile aggregations, alerting on rate-of-change and a query language a normal
+              engineer can read.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-primary" href="/checkout" data-test="cta-primary">Start a trial</a>
+              <button
+                class="btn btn-secondary"
+                type="button"
+                data-modal-open
+                data-test="cta-secondary"
+              >
+                Watch a 90-second tour
+              </button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="kpi-grid">
+              <div class="kpi">
+                <div class="label">P50 latency</div>
+                <div class="value">42 ms</div>
+              </div>
+              <div class="kpi">
+                <div class="label">P99 latency</div>
+                <div class="value">118 ms</div>
+              </div>
+              <div class="kpi">
+                <div class="label">Error rate</div>
+                <div class="value">0.03 %</div>
+              </div>
+            </div>
+            <p style="margin-top: 14px; font-size: 13px">
+              <span data-volatile>Updated 17:42 UTC</span>
+              <span class="visually-hidden">Live metrics from production fleet.</span>
+            </p>
+          </div>
+        </section>
+
+        <section aria-labelledby="features-heading">
+          <h2 id="features-heading">What you actually get</h2>
+          <div class="features">
+            <article class="feature">
+              <h3>Drop-in SDKs</h3>
+              <p>
+                Native, web and server SDKs that batch, retry and sample without a custom queue.
+              </p>
+            </article>
+            <article class="feature">
+              <h3>Quantile-first metrics</h3>
+              <p>P50, P95 and P99 in the same query. No averages hiding tail latency.</p>
+            </article>
+            <article class="feature">
+              <h3>Alerts on rate-of-change</h3>
+              <p>
+                Page only when a baseline shifts, not every time a counter ticks over a threshold.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="trusted-heading">
+          <h2 id="trusted-heading">Trusted by teams that hate noise</h2>
+          <p>
+            Three years in production at telco, fintech and games. Quiet by default, loud only when
+            something is actually wrong.
+          </p>
+        </section>
+      </div>
+
+      <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tour-title">
+        <div class="modal">
+          <h2 id="tour-title">Quick tour</h2>
+          <p>
+            This is where a 90-second product walkthrough would play. The button is wired up for the
+            demo so the visual and accessibility tests can exercise the modal flow.
+          </p>
+          <div class="actions">
+            <button class="btn btn-secondary" type="button" data-modal-close>Close</button>
+            <a class="btn btn-primary" href="/checkout" data-modal-close>Start a trial</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="container">
+        <p style="margin: 0">Aperture is a fictional product used to exercise this test suite.</p>
+      </div>
+    </footer>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

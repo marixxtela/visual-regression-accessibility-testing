@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products | Aperture Telemetry</title>
+    <meta name="description" content="Aperture editions: Hosted, Self-hosted and Enterprise." />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="site">
+      <div class="container row">
+        <a href="/" class="brand" aria-label="Aperture home">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Aperture</span>
+        </a>
+        <nav class="primary" aria-label="Primary">
+          <ul>
+            <li><a href="/">Overview</a></li>
+            <li><a href="/products" aria-current="page">Products</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/checkout">Pricing</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Overview</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Products</span>
+        </nav>
+
+        <section>
+          <h1>Pick the edition that matches the team you have today.</h1>
+          <p class="lead">
+            All three editions ingest the same payload format. Move between them without rewriting
+            instrumentation.
+          </p>
+        </section>
+
+        <section aria-labelledby="editions-heading">
+          <h2 id="editions-heading">Editions</h2>
+          <table class="product-table" data-test="editions">
+            <caption>
+              Comparison of available Aperture editions
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Edition</th>
+                <th scope="col">Best for</th>
+                <th scope="col">Retention</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Hosted</th>
+                <td>Teams of two to fifty engineers</td>
+                <td>30 days</td>
+                <td><span class="badge badge-success">Generally available</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Self-hosted</th>
+                <td>Regulated workloads and air-gapped clusters</td>
+                <td>365 days</td>
+                <td><span class="badge badge-success">Generally available</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Enterprise</th>
+                <td>Multi-region, SAML and audit logging</td>
+                <td>Configurable</td>
+                <td><span class="badge badge-warn">Limited rollout</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Honest questions, honest answers</h2>
+          <details>
+            <summary>Do you have a free tier?</summary>
+            <p>
+              Yes. Five million events per month, fourteen day retention, one user seat. Enough to
+              instrument a side project end to end.
+            </p>
+          </details>
+          <details>
+            <summary>How does sampling work?</summary>
+            <p>
+              The SDK keeps a head-based sample for traces and full fidelity for counters. Tail
+              sampling sits on the ingest side and is configurable per project.
+            </p>
+          </details>
+          <details>
+            <summary>Can I export raw data?</summary>
+            <p>
+              Yes. Parquet over S3 on a schedule, or live streaming via the ingest webhook. No
+              vendor lock-in on the export path.
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="container">
+        <p style="margin: 0">Aperture is a fictional product used to exercise this test suite.</p>
+      </div>
+    </footer>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

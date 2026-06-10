@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Aggregate report</title>
+  <style>
+    body { font: 14px/1.5 ui-sans-serif, system-ui, sans-serif; background: #0b0d12; color: #e6e9ef; margin: 0; padding: 24px; }
+    h1, h2 { color: #fff; margin: 0 0 8px; }
+    h2 { margin-top: 32px; }
+    .card { background: #161b25; border: 1px solid #232a37; border-radius: 6px; padding: 16px; margin-top: 12px; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .ok { background: rgba(78,163,114,.18); color: #b8e3c8; }
+    .bad { background: rgba(214,90,90,.18); color: #f4b3b3; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 8px 10px; border-top: 1px solid #232a37; }
+    th { background: #11151c; }
+    code { background: #11151c; padding: 2px 4px; border-radius: 4px; }
+    pre { background: #11151c; padding: 12px; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Aggregate report</h1>
+  <p>Generated 2026-05-26T05:45:42.100Z</p>
+
+  <h2>Test summary</h2>
+  <div class="card">
+        <p>Status:
+          <span class="pill ok">passed</span>
+        </p>
+        <p>Total 96, passed 93, failed 0, flaky 0, skipped 3. Duration 31.7s.</p>
+        <table>
+          <thead><tr><th>Project</th><th>Passed</th><th>Failed</th><th>Flaky</th><th>Skipped</th></tr></thead>
+          <tbody>
+            <tr><td>desktop-chromium</td><td>30</td><td>0</td><td>0</td><td>0</td></tr><tr><td>desktop-firefox</td><td>16</td><td>0</td><td>0</td><td>0</td></tr><tr><td>desktop-webkit</td><td>15</td><td>0</td><td>0</td><td>1</td></tr><tr><td>tablet</td><td>15</td><td>0</td><td>0</td><td>1</td></tr><tr><td>mobile</td><td>15</td><td>0</td><td>0</td><td>1</td></tr><tr><td>perf</td><td>2</td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+        
+      </div>
+
+  <h2>A11y violations</h2>
+  <div class="card"><table>
+        <thead><tr><th>File</th><th>Test</th><th>Project</th><th>Violations</th></tr></thead>
+        <tbody>
+          <tr><td><code>-checkout-passes-the-strict-wcag-profile-desktop-chromium.json</code></td><td>/checkout passes the strict WCAG profile</td><td>desktop-chromium</td><td>0</td></tr><tr><td><code>-checkout-passes-the-strict-wcag-profile-desktop-firefox.json</code></td><td>/checkout passes the strict WCAG profile</td><td>desktop-firefox</td><td>0</td></tr><tr><td><code>-checkout-passes-the-strict-wcag-profile-desktop-webkit.json</code></td><td>/checkout passes the strict WCAG profile</td><td>desktop-webkit</td><td>0</td></tr><tr><td><code>-checkout-passes-the-strict-wcag-profile-mobile.json</code></td><td>/checkout passes the strict WCAG profile</td><td>mobile</td><td>0</td></tr><tr><td><code>-checkout-passes-the-strict-wcag-profile-tablet.json</code></td><td>/checkout passes the strict WCAG profile</td><td>tablet</td><td>0</td></tr><tr><td><code>-contact-passes-the-strict-wcag-profile-desktop-chromium.json</code></td><td>/contact passes the strict WCAG profile</td><td>desktop-chromium</td><td>0</td></tr><tr><td><code>-contact-passes-the-strict-wcag-profile-desktop-firefox.json</code></td><td>/contact passes the strict WCAG profile</td><td>desktop-firefox</td><td>0</td></tr><tr><td><code>-contact-passes-the-strict-wcag-profile-desktop-webkit.json</code></td><td>/contact passes the strict WCAG profile</td><td>desktop-webkit</td><td>0</td></tr><tr><td><code>-contact-passes-the-strict-wcag-profile-mobile.json</code></td><td>/contact passes the strict WCAG profile</td><td>mobile</td><td>0</td></tr><tr><td><code>-contact-passes-the-strict-wcag-profile-tablet.json</code></td><td>/contact passes the strict WCAG profile</td><td>tablet</td><td>0</td></tr><tr><td><code>-passes-the-strict-wcag-profile-desktop-chromium.json</code></td><td>/ passes the strict WCAG profile</td><td>desktop-chromium</td><td>0</td></tr><tr><td><code>-passes-the-strict-wcag-profile-desktop-firefox.json</code></td><td>/ passes the strict WCAG profile</td><td>desktop-firefox</td><td>0</td></tr><tr><td><code>-passes-the-strict-wcag-profile-desktop-webkit.json</code></td><td>/ passes the strict WCAG profile</td><td>desktop-webkit</td><td>0</td></tr><tr><td><code>-passes-the-strict-wcag-profile-mobile.json</code></td><td>/ passes the strict WCAG profile</td><td>mobile</td><td>0</td></tr><tr><td><code>-passes-the-strict-wcag-profile-tablet.json</code></td><td>/ passes the strict WCAG profile</td><td>tablet</td><td>0</td></tr><tr><td><code>-products-passes-the-strict-wcag-profile-desktop-chromium.json</code></td><td>/products passes the strict WCAG profile</td><td>desktop-chromium</td><td>0</td></tr><tr><td><code>-products-passes-the-strict-wcag-profile-desktop-firefox.json</code></td><td>/products passes the strict WCAG profile</td><td>desktop-firefox</td><td>0</td></tr><tr><td><code>-products-passes-the-strict-wcag-profile-desktop-webkit.json</code></td><td>/products passes the strict WCAG profile</td><td>desktop-webkit</td><td>0</td></tr><tr><td><code>-products-passes-the-strict-wcag-profile-mobile.json</code></td><td>/products passes the strict WCAG profile</td><td>mobile</td><td>0</td></tr><tr><td><code>-products-passes-the-strict-wcag-profile-tablet.json</code></td><td>/products passes the strict WCAG profile</td><td>tablet</td><td>0</td></tr><tr><td><code>-smoke-homepage-has-no-wcag-2-2-aa-violations-desktop-chromium.json</code></td><td>@smoke homepage has no WCAG 2.2 AA violations</td><td>desktop-chromium</td><td>1</td></tr>
+        </tbody>
+      </table></div>
+
+  <h2>Lighthouse</h2>
+  <div class="card"><table>
+        <thead><tr><th>URL</th><th>Performance</th><th>Accessibility</th></tr></thead>
+        <tbody>
+          <tr><td>http://127.0.0.1:4173/</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/products</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/products</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/products</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/contact</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/contact</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/contact</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/checkout</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/checkout</td><td>100</td><td>100</td></tr><tr><td>http://127.0.0.1:4173/checkout</td><td>100</td><td>100</td></tr>
+        </tbody>
+      </table></div>
+</body>
+</html>

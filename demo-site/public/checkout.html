@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing | Aperture Telemetry</title>
+    <meta name="description" content="Aperture pricing: pay for ingest, not seats." />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <header class="site">
+      <div class="container row">
+        <a href="/" class="brand" aria-label="Aperture home">
+          <span class="mark" aria-hidden="true"></span>
+          <span>Aperture</span>
+        </a>
+        <nav class="primary" aria-label="Primary">
+          <ul>
+            <li><a href="/">Overview</a></li>
+            <li><a href="/products">Products</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/checkout" aria-current="page">Pricing</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Overview</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Pricing</span>
+        </nav>
+
+        <section>
+          <h1>Pay for ingest. Seats are free.</h1>
+          <p class="lead">
+            One axis: how many events you send. No surcharge for users, projects or alert rules.
+          </p>
+        </section>
+
+        <section aria-labelledby="plans-heading">
+          <h2 id="plans-heading">Plans</h2>
+          <div class="features">
+            <article class="feature">
+              <h3>Free</h3>
+              <p><strong>5M events</strong> per month, 14 day retention, 1 project.</p>
+              <p>
+                <a class="btn btn-secondary" href="#" data-test="plan-free">Start free</a>
+              </p>
+            </article>
+            <article class="feature">
+              <h3>Team</h3>
+              <p><strong>50M events</strong> per month, 30 day retention, unlimited projects.</p>
+              <p>
+                <a class="btn btn-primary" href="#" data-test="plan-team">Choose Team</a>
+              </p>
+            </article>
+            <article class="feature">
+              <h3>Enterprise</h3>
+              <p><strong>Custom volume</strong>, configurable retention, SAML, audit logs.</p>
+              <p>
+                <a class="btn btn-secondary" href="/contact" data-test="plan-enterprise"
+                  >Talk to sales</a
+                >
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="includes-heading">
+          <h2 id="includes-heading">Every plan includes</h2>
+          <ul>
+            <li>Quantile-aware metrics, not bucketed averages.</li>
+            <li>Tail sampling on the ingest side, configurable per project.</li>
+            <li>Parquet export to S3 on a schedule.</li>
+            <li>Standard SDKs for JavaScript, Python, Go, Swift and Kotlin.</li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site">
+      <div class="container">
+        <p style="margin: 0">Aperture is a fictional product used to exercise this test suite.</p>
+      </div>
+    </footer>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
