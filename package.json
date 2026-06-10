@@ -30,7 +30,7 @@
     "clean": "rm -rf reports test-results playwright-report .lighthouseci"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.10.1",
+    "@axe-core/playwright": "4.11.3",
     "@lhci/cli": "0.14.0",
     "@playwright/test": "1.49.1",
     "@types/node": "20.17.10",
